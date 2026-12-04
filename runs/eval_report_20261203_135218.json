@@ -1,0 +1,1134 @@
+{
+  "timestamp_utc": "2026-12-03T13:52:18.795288+00:00",
+  "chat_model": "openrouter/free",
+  "embed_model": "openai/text-embedding-3-small",
+  "completed_cases": 24,
+  "summary": {
+    "pipeline_a": {
+      "total_cases": 24,
+      "retrieval_hit_rate": 0.917,
+      "abstain_accuracy": 0.875,
+      "citation_accuracy": 0.083,
+      "avg_latency_ms": 9587.6,
+      "total_prompt_tokens": 14193,
+      "total_completion_tokens": 15924
+    },
+    "pipeline_b": {
+      "total_cases": 24,
+      "retrieval_hit_rate": 0.958,
+      "abstain_accuracy": 0.958,
+      "citation_accuracy": 0.917,
+      "avg_latency_ms": 17049.7,
+      "total_prompt_tokens": 52084,
+      "total_completion_tokens": 32724
+    }
+  },
+  "by_slice": {
+    "citation_lookalike_trap": {
+      "count": 2,
+      "pipeline_a": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 0.0,
+        "avg_latency_ms": 7886.2,
+        "total_prompt_tokens": 1220,
+        "total_completion_tokens": 661
+      },
+      "pipeline_b": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 1.0,
+        "avg_latency_ms": 13845.8,
+        "total_prompt_tokens": 3878,
+        "total_completion_tokens": 3369
+      }
+    },
+    "grounded_derivation": {
+      "count": 4,
+      "pipeline_a": {
+        "total_cases": 4,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 0.0,
+        "avg_latency_ms": 15402.6,
+        "total_prompt_tokens": 2583,
+        "total_completion_tokens": 3990
+      },
+      "pipeline_b": {
+        "total_cases": 4,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 0.75,
+        "citation_accuracy": 0.75,
+        "avg_latency_ms": 17541.9,
+        "total_prompt_tokens": 9244,
+        "total_completion_tokens": 6332
+      }
+    },
+    "grounded_lookup": {
+      "count": 12,
+      "pipeline_a": {
+        "total_cases": 12,
+        "retrieval_hit_rate": 0.833,
+        "abstain_accuracy": 0.917,
+        "citation_accuracy": 0.0,
+        "avg_latency_ms": 9705.2,
+        "total_prompt_tokens": 6560,
+        "total_completion_tokens": 6960
+      },
+      "pipeline_b": {
+        "total_cases": 12,
+        "retrieval_hit_rate": 0.917,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 0.917,
+        "avg_latency_ms": 17066.1,
+        "total_prompt_tokens": 25488,
+        "total_completion_tokens": 15086
+      }
+    },
+    "scale_trap": {
+      "count": 2,
+      "pipeline_a": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 0.0,
+        "avg_latency_ms": 7134.9,
+        "total_prompt_tokens": 1507,
+        "total_completion_tokens": 2034
+      },
+      "pipeline_b": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 1.0,
+        "avg_latency_ms": 27022.7,
+        "total_prompt_tokens": 3208,
+        "total_completion_tokens": 5254
+      }
+    },
+    "table_footnote_trap": {
+      "count": 2,
+      "pipeline_a": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 0.0,
+        "avg_latency_ms": 3101.1,
+        "total_prompt_tokens": 1193,
+        "total_completion_tokens": 1231
+      },
+      "pipeline_b": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 1.0,
+        "avg_latency_ms": 6217.2,
+        "total_prompt_tokens": 3513,
+        "total_completion_tokens": 1978
+      }
+    },
+    "unanswerable_abstention_trap": {
+      "count": 2,
+      "pipeline_a": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 0.0,
+        "citation_accuracy": 1.0,
+        "avg_latency_ms": 7892.3,
+        "total_prompt_tokens": 1130,
+        "total_completion_tokens": 1048
+      },
+      "pipeline_b": {
+        "total_cases": 2,
+        "retrieval_hit_rate": 1.0,
+        "abstain_accuracy": 1.0,
+        "citation_accuracy": 1.0,
+        "avg_latency_ms": 20030.2,
+        "total_prompt_tokens": 6753,
+        "total_completion_tokens": 705
+      }
+    }
+  },
+  "records": [
+    {
+      "case_id": "tatqa_q_01",
+      "slice_type": "grounded_derivation",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_01_uid_01"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "answer": "Based on the provided financial table (Chunk tatqa_01_uid_01::c10), the operating income values for 2015–2019 are:\n\n- 2015: $13,871 million\n- 2016: $12,604 million\n- 2017: $12,913 million\n- 2018: $13,264 million\n- 2019: $13,535 million\n\nSum = 13,871 + 12,604 + 12,913 + 13,264 + 13,535 = 66,187 million\n\nAverage = 66,187 / 5 = 13,237.4 million\n\n**The average operating income from 2015 to 2019 was $13,237.4 million.**",
+        "latency_ms": 33001.0,
+        "prompt_tokens": 635,
+        "completion_tokens": 1062
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_01_uid_01"
+        ],
+        "evidence_quote": "From the Financial Table in tatqa_01_uid_01 (in millions): Operating income for 2019 = $13,535; 2018 = $13,264; 2017 = $12,913; 2016 = $12,604; 2015 = $13,871. Average = ($13,535 + $13,264 + $12,913 + $12,604 + $13,871) / 5 = $66,187 / 5 = $13,237.4 million.",
+        "answer": "$13,237.4 million",
+        "latency_ms": 10628.7,
+        "prompt_tokens": 2582,
+        "completion_tokens": 1461
+      }
+    },
+    {
+      "case_id": "tatqa_q_02",
+      "slice_type": "grounded_derivation",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_02_uid_02"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_02_uid_02",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "answer": "$8,325 (in thousands)",
+        "latency_ms": 2242.4,
+        "prompt_tokens": 761,
+        "completion_tokens": 150
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_02_uid_02",
+          "tatqa_14_uid_14"
+        ],
+        "citations": [
+          "tatqa_02_uid_02"
+        ],
+        "evidence_quote": "| Impairment of goodwill | $1,910 | $14,740 | $(12,830) | (87%) |",
+        "answer": "The company's average goodwill impairment for 2018 and 2019 is $8,325 thousand (or $8.325 million).",
+        "latency_ms": 33928.6,
+        "prompt_tokens": 1701,
+        "completion_tokens": 2739
+      }
+    },
+    {
+      "case_id": "tatqa_q_03",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_03_uid_03"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_03_uid_03"
+        ],
+        "citations": [],
+        "answer": "Teekay Corporation Consolidated revenues in 2019 were $1,945,391 thousand (approximately $1.945 billion).\n\nThis figure comes from the consolidated financial table, which aggregates the revenues of Teekay LNG ($601,256 thousand), Teekay Tankers ($943,917 thousand), and Teekay Parent ($413,806 thousand), less the elimination of intercompany amounts (-$13,588 thousand).",
+        "latency_ms": 2562.1,
+        "prompt_tokens": 487,
+        "completion_tokens": 188
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_03_uid_03",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_03_uid_03"
+        ],
+        "evidence_quote": "Teekay Corporation Consolidated | 1,945,391 | 1,728,488 | 204,042 | 164,319",
+        "answer": "1,945,391 thousand U.S. dollars",
+        "latency_ms": 26266.8,
+        "prompt_tokens": 1637,
+        "completion_tokens": 622
+      }
+    },
+    {
+      "case_id": "tatqa_q_04",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_04_uid_04"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04"
+        ],
+        "citations": [],
+        "answer": "77,131 RMB Million",
+        "latency_ms": 27485.7,
+        "prompt_tokens": 766,
+        "completion_tokens": 3543
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04",
+          "tatqa_01_uid_01",
+          "tatqa_15_uid_15"
+        ],
+        "citations": [
+          "tatqa_04_uid_04"
+        ],
+        "evidence_quote": "Opening balance – IAS 39 |  | 77,131 |  | 2,154",
+        "answer": "77,131 RMB’Million",
+        "latency_ms": 14794.2,
+        "prompt_tokens": 1319,
+        "completion_tokens": 1002
+      }
+    },
+    {
+      "case_id": "tatqa_q_05",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_05_uid_05"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_05_uid_05",
+          "tatqa_08_uid_08"
+        ],
+        "citations": [],
+        "answer": "TORM defines the Loan-to-value (LTV) ratio as **vessel values divided by net borrowings on the vessels**. (This definition appears in Para 1 of the provided context for `tatqa_05_uid_05`.)",
+        "latency_ms": 4119.4,
+        "prompt_tokens": 536,
+        "completion_tokens": 455
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_05_uid_05",
+          "tatqa_04_uid_04"
+        ],
+        "citations": [
+          "tatqa_05_uid_05"
+        ],
+        "evidence_quote": "Loan-to-value (LTV): TORM defines Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels.",
+        "answer": "TORM defines Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels.",
+        "latency_ms": 12810.6,
+        "prompt_tokens": 1344,
+        "completion_tokens": 1292
+      }
+    },
+    {
+      "case_id": "tatqa_q_06",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_06_uid_06"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_06_uid_06"
+        ],
+        "citations": [],
+        "answer": "Based on the financial table provided in the context, the **Total Net Sales for 2019** were **$1,791,790 thousand** (or approximately **$1.79 billion**).",
+        "latency_ms": 5058.0,
+        "prompt_tokens": 601,
+        "completion_tokens": 233
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_06_uid_06",
+          "tatqa_13_uid_13"
+        ],
+        "citations": [
+          "tatqa_06_uid_06"
+        ],
+        "evidence_quote": "Net sales for the fiscal year ended March 31, 2019 were $1,791.8 million compared to $1,562.5 million for the fiscal year ended March 31, 2018.",
+        "answer": "$1,791.8 million",
+        "latency_ms": 5755.3,
+        "prompt_tokens": 2816,
+        "completion_tokens": 635
+      }
+    },
+    {
+      "case_id": "tatqa_q_07",
+      "slice_type": "grounded_derivation",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_07_uid_07"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_01_uid_01",
+          "tatqa_12_uid_12",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "answer": "Based on the provided context, total expenses for 2019 can be derived from the Consolidated Statements of Operations Data:\n\n*   **Total revenues (2019):** $39,506 million\n*   **Net income (2019):** $11,083 million\n\nUsing the relationship: **Total Expenses = Total Revenues − Net Income**\n\n**Total expenses (2019) = $39,506 million − $11,083 million = $28,423 million**\n\n*(Note: If referring specifically to operating expenses, that would be Total Revenues − Operating Income = $39,506 million − $13,535 million = $25,971 million.)*",
+        "latency_ms": 22354.2,
+        "prompt_tokens": 698,
+        "completion_tokens": 2214
+      },
+      "pipeline_b": {
+        "abstained": true,
+        "abstain_correct": false,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_06_uid_06",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "evidence_quote": "",
+        "answer": "The provided documents do not contain a stated figure for total expenses in 2019. Document tatqa_07_uid_07 details expense increases (cost of revenue, R&D, sales & marketing) for fiscal year 2019 but does not provide a total expenses amount. Document tatqa_06_uid_06 reports gross profit and sales for a fiscal year ended March 31, 2019, but not total expenses. Document tatqa_01_uid_01 references a selected financial data table for five fiscal years but does not include the actual table values in the extracted text.",
+        "latency_ms": 13386.0,
+        "prompt_tokens": 4065,
+        "completion_tokens": 585
+      }
+    },
+    {
+      "case_id": "tatqa_q_08",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_08_uid_08"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": true,
+        "abstain_correct": false,
+        "retrieval_hit": false,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04"
+        ],
+        "citations": [],
+        "answer": "Based on the provided context, there is no information about the **objective of the instruments**. The excerpts discuss:\n\n- Fair value estimation and hierarchy levels (Level 1, 2, 3)\n- Valuation techniques used (dealer quotes, present value of future cash flows for interest rate swaps, discounted cash flow analysis)\n- Transfers between fair value hierarchy levels during 2019\n- A table showing changes in Level 3 financial assets and liabilities for 2019 and 2018\n\nThe text focuses on **how** the instruments are valued and classified, not **why** they are held or their specific business purpose.",
+        "latency_ms": 18390.1,
+        "prompt_tokens": 568,
+        "completion_tokens": 340
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04",
+          "tatqa_08_uid_08",
+          "tatqa_06_uid_06"
+        ],
+        "citations": [
+          "tatqa_08_uid_08"
+        ],
+        "evidence_quote": "The objective of these instruments is to reduce variability in the forecasted interest payments of the Company's Variable Rate Loans, which is based on the LIBOR rate.",
+        "answer": "The objective of the instruments (interest rate swaps) is to reduce variability in the forecasted interest payments of the Company's Variable Rate Loans, which are based on the LIBOR rate.",
+        "latency_ms": 10230.0,
+        "prompt_tokens": 2844,
+        "completion_tokens": 505
+      }
+    },
+    {
+      "case_id": "tatqa_q_09",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_09_uid_09"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_09_uid_09"
+        ],
+        "citations": [],
+        "answer": "The income from Non-Swiss in 2017 was $53,445 thousand.",
+        "latency_ms": 9988.5,
+        "prompt_tokens": 514,
+        "completion_tokens": 169
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_09_uid_09",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [
+          "tatqa_09_uid_09"
+        ],
+        "evidence_quote": "Non-Swiss | 58,147 | 54,330 | 53,445",
+        "answer": "53,445 thousand",
+        "latency_ms": 14929.1,
+        "prompt_tokens": 2002,
+        "completion_tokens": 608
+      }
+    },
+    {
+      "case_id": "tatqa_q_10",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_10_uid_10"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_10_uid_10",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "answer": "The net decrease in cash and cash equivalents in 2019 was **(472.7)** million (a decrease of $472.7 million).",
+        "latency_ms": 16167.6,
+        "prompt_tokens": 446,
+        "completion_tokens": 556
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_10_uid_10",
+          "tatqa_01_uid_01",
+          "tatqa_13_uid_13"
+        ],
+        "citations": [
+          "tatqa_10_uid_10"
+        ],
+        "evidence_quote": "Net decrease in cash and cash equivalents | (472.7) | (7.4) | (1,184.0)",
+        "answer": "472.7 million",
+        "latency_ms": 16896.2,
+        "prompt_tokens": 2073,
+        "completion_tokens": 2289
+      }
+    },
+    {
+      "case_id": "tatqa_q_11",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_11_uid_11"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_11_uid_11",
+          "tatqa_16_uid_16"
+        ],
+        "citations": [],
+        "answer": "Net financing costs rose by €1,266 million between 2018 and 2019.",
+        "latency_ms": 2524.8,
+        "prompt_tokens": 542,
+        "completion_tokens": 185
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_11_uid_11",
+          "tatqa_06_uid_06"
+        ],
+        "citations": [
+          "tatqa_11_uid_11"
+        ],
+        "evidence_quote": "Net financing costs increased by €1.3 billion, primarily driven by mark-to-market losses (including hedges of the mandatory convertible bond) and adverse foreign exchange rate movements.",
+        "answer": "€1.3 billion",
+        "latency_ms": 7772.5,
+        "prompt_tokens": 2271,
+        "completion_tokens": 458
+      }
+    },
+    {
+      "case_id": "tatqa_q_12",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_12_uid_12"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": false,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_01_uid_01",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "answer": "$11,083 million",
+        "latency_ms": 10966.8,
+        "prompt_tokens": 656,
+        "completion_tokens": 220
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": false,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "evidence_quote": "tatqa_07_uid_07 Financial Table: \"Net income | 39,240 | 16,571 | 25,489 | 137% | (35)%\". tatqa_01_uid_01 Financial Table: \"Net income (1) | $11,083 | $3,587 | $9,452 | $8,901 | $9,938\"",
+        "answer": "tatqa_07_uid_07 reports net income of $39,240 million for 2019; tatqa_01_uid_01 reports net income of $11,083 million for 2019. Both figures are in millions as indicated by their table headers (\"In millions, except percentages and per share amounts\" and \"in millions, except per share amounts\").",
+        "latency_ms": 45390.9,
+        "prompt_tokens": 2574,
+        "completion_tokens": 4092
+      }
+    },
+    {
+      "case_id": "tatqa_q_13",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_13_uid_13"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_13_uid_13"
+        ],
+        "citations": [],
+        "answer": "The decrease in Blizzard in-game net bookings for 2019, as compared to 2018, was $539 million. This was primarily driven by (1) lower in-game net bookings from Hearthstone and (2) lower in-game net bookings from World of Warcraft.",
+        "latency_ms": 2238.7,
+        "prompt_tokens": 484,
+        "completion_tokens": 111
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_13_uid_13",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [
+          "tatqa_13_uid_13"
+        ],
+        "evidence_quote": "a $539 million decrease in Blizzard in-game net bookings primarily driven by (1) lower in-game net bookings from Hearthstone and (2) lower in-game net bookings from World of Warcraft, in part due to World of Warcraft: Battle for Azeroth;",
+        "answer": "539 million",
+        "latency_ms": 19129.7,
+        "prompt_tokens": 2572,
+        "completion_tokens": 1548
+      }
+    },
+    {
+      "case_id": "tatqa_q_14",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_14_uid_14"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_14_uid_14",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "answer": "The valuation allowance increased by **$14 million in fiscal 2019**, mainly due to corresponding changes in deferred tax assets—primarily **foreign tax credit carryforwards and certain state tax credit carryforwards**.",
+        "latency_ms": 11154.2,
+        "prompt_tokens": 467,
+        "completion_tokens": 105
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_14_uid_14",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [
+          "tatqa_14_uid_14"
+        ],
+        "evidence_quote": "The valuation allowance increased by $14 million in fiscal 2019. The increase is mainly attributable to corresponding changes in deferred tax assets, primarily foreign tax credit carryforwards and certain state tax credit carryforwards.",
+        "answer": "The valuation allowance increased by $14 million in fiscal 2019, primarily due to corresponding changes in deferred tax assets, specifically foreign tax credit carryforwards and certain state tax credit carryforwards.",
+        "latency_ms": 19359.2,
+        "prompt_tokens": 2961,
+        "completion_tokens": 1658
+      }
+    },
+    {
+      "case_id": "tatqa_q_15",
+      "slice_type": "grounded_lookup",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_15_uid_15"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_15_uid_15",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "answer": "The Total other assets in 2019 was **$140,964**. This figure appears in the financial table under the 2019 column, with $111,749 reported for 2018.",
+        "latency_ms": 5806.4,
+        "prompt_tokens": 493,
+        "completion_tokens": 855
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_15_uid_15",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_15_uid_15"
+        ],
+        "evidence_quote": "Total other assets | $140,964 | $111,749",
+        "answer": "Total other assets in 2019 was $140,964 (in thousands).",
+        "latency_ms": 11458.4,
+        "prompt_tokens": 1075,
+        "completion_tokens": 377
+      }
+    },
+    {
+      "case_id": "tatqa_q_16",
+      "slice_type": "grounded_derivation",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_16_uid_16"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_16_uid_16",
+          "tatqa_11_uid_11"
+        ],
+        "citations": [],
+        "answer": "Based on the financial table provided:\n\n- **2019 Interest expense:** $2,082 million  \n- **2018 Interest expense:** $2,025 million  \n\n**Average interest expense (2018–2019):**  \n($2,082 + $2,025) / 2 = **$2,053.5 million**",
+        "latency_ms": 4012.7,
+        "prompt_tokens": 489,
+        "completion_tokens": 564
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_16_uid_16",
+          "tatqa_11_uid_11"
+        ],
+        "citations": [
+          "tatqa_16_uid_16"
+        ],
+        "evidence_quote": "| Interest expense | $2,082 | 3% | 3% | $2,025 |",
+        "answer": "$2,053.5 million",
+        "latency_ms": 12224.2,
+        "prompt_tokens": 896,
+        "completion_tokens": 1547
+      }
+    },
+    {
+      "case_id": "trap_scale_01",
+      "slice_type": "scale_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_01_uid_01"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "answer": "From the table \"As of and for the Year Ended May 31\" (in millions), the operating income values are:\n\n- 2015: $13,871 million\n- 2016: $12,604 million\n- 2017: $12,913 million\n- 2018: $13,264 million\n- 2019: $13,535 million\n\nSum = $66,187 million  \nAverage = $66,187 million ÷ 5 = **$13,237.4 million**",
+        "latency_ms": 7457.2,
+        "prompt_tokens": 860,
+        "completion_tokens": 1095
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_07_uid_07",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_01_uid_01"
+        ],
+        "evidence_quote": "| Operating income | $13,535 | $13,264 | $12,913 | $12,604 | $13,871 |",
+        "answer": "The average operating income from 2015 to 2019 was approximately $13,237.4 million. This is calculated from the reported operating income values: 2019 = $13,535 million, 2018 = $13,264 million, 2017 = $12,913 million, 2016 = $12,604 million, and 2015 = $13,871 million. Sum = $66,187 million; $66,187 million ÷ 5 = $13,237.4 million.",
+        "latency_ms": 12673.6,
+        "prompt_tokens": 2254,
+        "completion_tokens": 732
+      }
+    },
+    {
+      "case_id": "trap_scale_02",
+      "slice_type": "scale_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_02_uid_02"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_02_uid_02",
+          "tatqa_14_uid_14"
+        ],
+        "citations": [],
+        "answer": "The table in `tatqa_02_uid_02::c01` explicitly labels its values with the unit **\"(dollars in thousands)\"**. \n\n- The Q4 2019 goodwill impairment charge is reported as **$1,910** in the table, which equals **$1.9 million**.\n- The narrative text (Para 2) phrases the same figure as **\"$1.9 million\"** for readability.\n\nTherefore, the explicit scale/unit applicable to the tabular values is **dollars in thousands**.",
+        "latency_ms": 6812.6,
+        "prompt_tokens": 647,
+        "completion_tokens": 939
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_02_uid_02",
+          "tatqa_15_uid_15"
+        ],
+        "citations": [
+          "tatqa_02_uid_02"
+        ],
+        "evidence_quote": "We recorded a goodwill impairment charge of $1.9 million in the fourth quarter of 2019",
+        "answer": "The Financial Table in tatqa_02_uid_02 explicitly labels the dollar values as \"(dollars in thousands)\", meaning the $1,910 figure for Impairment of goodwill in 2019 represents $1.91 million. The Narrative & Footnotes section similarly states the charge was \"$1.9 million\" in the fourth quarter of 2019.",
+        "latency_ms": 41371.8,
+        "prompt_tokens": 954,
+        "completion_tokens": 4522
+      }
+    },
+    {
+      "case_id": "trap_footnote_01",
+      "slice_type": "table_footnote_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_03_uid_03"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_03_uid_03",
+          "tatqa_06_uid_06"
+        ],
+        "citations": [],
+        "answer": "Teekay Corporation Consolidated revenues in 2019 were $1,945,391 thousand (i.e., approximately $1.95 billion).\n\nThis consolidated figure is built up from the components shown in the table:\n\n- Teekay LNG: 601,256\n- Teekay Tankers: 943,917\n- Teekay Parent: 413,806\n- Elimination of intercompany: (13,588)\n\nSum = 601,256 + 943,917 + 413,806 − 13,588 = 1,945,391 (in thousands of U.S. dollars).\n\nRelevant context: Per the narrative, Teekay presents its results split into (a) its controlling interests in publicly-traded subsidiaries Teekay LNG and Teekay Tankers and (b) Teekay Parent. The intercompany eliminations line removes revenue transactions between these entities to arrive at the consolidated total.",
+        "latency_ms": 2845.6,
+        "prompt_tokens": 651,
+        "completion_tokens": 597
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_03_uid_03",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_03_uid_03"
+        ],
+        "evidence_quote": "Teekay Corporation Consolidated | 1,945,391 | 1,728,488 | 204,042 | 164,319",
+        "answer": "Teekay Corporation Consolidated revenues in 2019 were $1,945,391 thousand (i.e., $1.945 billion) as shown in the consolidated financial table. The table presents revenues for each subsidiary (Teekay LNG, Teekay Tankers, Teekay Parent) and an elimination of intercompany transactions ($13,588 thousand) to arrive at the consolidated total.",
+        "latency_ms": 5918.7,
+        "prompt_tokens": 2222,
+        "completion_tokens": 430
+      }
+    },
+    {
+      "case_id": "trap_footnote_02",
+      "slice_type": "table_footnote_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_04_uid_04"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04",
+          "tatqa_16_uid_16",
+          "tatqa_15_uid_15"
+        ],
+        "citations": [],
+        "answer": "Based on the provided context for tatqa_04_uid_04, I can only partially address this question, and I want to be direct about the limitation.\n\nThe context excerpt contains only 2 of the document's 6 paragraphs, and neither of them contains the actual 2018 IAS 39 opening balance figures:\n\n- Para 1 describes fair value hierarchy classification — specifically that an instrument is included in Level 3 when one or more significant inputs are not based on observable market data.\n- Para 2 begins \"Specific valuation techniques used to value financial instruments m...\" but is cut off.\n\nHow these contextualize the figures: The available narrative is about the methodology of fair value estimation (the fair value hierarchy and valuation techniques), not about the opening balance figures themselves. If the 2018 IAS 39 opening balance relates to Level 3 assets, then Para 1 provides the classification context — explaining why certain financial assets fall into Level 3 (reliance on unobservable inputs). Para 2 would presumably detail the specific valuation techniques applied to those instruments, though the excerpt is truncated.\n\nWhat I cannot do: The provided excerpts do not include the four remaining paragraphs, and none of the shown text contains the specific opening balance amounts (in millions, per the document's scale). To directly contextualize the actual figures, I would need the paragraphs containing the balance values and the IAS 39 transition/opening balance disclosure.\n\nIf you can share the remaining paragraphs (or the table/figure containing the opening balance), I can give you a complete and precise answer.",
+        "latency_ms": 3356.5,
+        "prompt_tokens": 542,
+        "completion_tokens": 634
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_04_uid_04",
+          "tatqa_15_uid_15"
+        ],
+        "citations": [
+          "tatqa_04_uid_04"
+        ],
+        "evidence_quote": "During the year ended 31 December 2019, there was 1 transfer between level 1 and 2 for recurring fair value measurements. For transfers in and out of level 3 measurements see the following table, which presents the changes of financial instruments in level 3 for the years ended 31 December 2019 and 2018",
+        "answer": "The narrative paragraphs do not directly explain the 2018 IAS 39 opening balance figure of 77,131 RMB'Million (shown in the Financial Table). Instead, as part of Section 3.3 'Fair value estimation (continued),' they provide methodological background: instruments whose significant inputs are not based on observable market data are classified as level 3 (Para 1); valuation techniques include dealer quotes for similar instruments, present-value calculations of future cash flows using observable yield curves for interest rate swaps, and discounted cash flow analysis (Paras 2–5). Para 6 notes there was 1 transfer between level 1 and 2 during the year ended 31 December 2019 and introduces the table presenting changes of financial instruments in level 3 for the years ended 31 December 2019 and 2018. None of the narrative paragraphs reference the IAS 39 opening balance or the IAS 39-to-IFRS 9 reconciliation directly; the narrative frames the general level 3 fair value context and introduces the table that contains the figure.",
+        "latency_ms": 6515.8,
+        "prompt_tokens": 1291,
+        "completion_tokens": 1548
+      }
+    },
+    {
+      "case_id": "trap_citation_01",
+      "slice_type": "citation_lookalike_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_05_uid_05"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_05_uid_05",
+          "tatqa_04_uid_04",
+          "tatqa_08_uid_08"
+        ],
+        "citations": [],
+        "answer": "TORM defines the Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels. Supporting document ID: `tatqa_05_uid_05`.",
+        "latency_ms": 7394.4,
+        "prompt_tokens": 489,
+        "completion_tokens": 263
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_05_uid_05",
+          "tatqa_04_uid_04"
+        ],
+        "citations": [
+          "tatqa_05_uid_05"
+        ],
+        "evidence_quote": "TORM defines Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels.",
+        "answer": "TORM defines loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels.",
+        "latency_ms": 4778.6,
+        "prompt_tokens": 1355,
+        "completion_tokens": 464
+      }
+    },
+    {
+      "case_id": "trap_citation_02",
+      "slice_type": "citation_lookalike_trap",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_06_uid_06"
+      ],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": false,
+        "retrieved_doc_ids": [
+          "tatqa_06_uid_06",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "answer": "Based on the financial table provided in the context, the total net sales for 2019 were **$1,791,790 thousand** (or $1.79179 billion).\n\n**Source:** [Chunk tatqa_06_uid_06::c12] - Financial Table showing \"Total Net Sales\" for 2019 as $1,791,790 (in thousands).",
+        "latency_ms": 8378.0,
+        "prompt_tokens": 731,
+        "completion_tokens": 398
+      },
+      "pipeline_b": {
+        "abstained": false,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_06_uid_06",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [
+          "tatqa_06_uid_06"
+        ],
+        "evidence_quote": "Total Net Sales | $1,562,474 | $1,791,790",
+        "answer": "1,791,790 (in thousands)",
+        "latency_ms": 22913.1,
+        "prompt_tokens": 2523,
+        "completion_tokens": 2905
+      }
+    },
+    {
+      "case_id": "trap_abstain_01",
+      "slice_type": "unanswerable_abstention_trap",
+      "should_abstain": true,
+      "required_sources": [],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_08_uid_08",
+          "tatqa_16_uid_16"
+        ],
+        "citations": [],
+        "answer": "I’m sorry, but the excerpts you’ve provided do not include any figures or statements about **FY 2032 GAAP net income** or the **interest‑coverage covenants for the company’s senior secured credit facility**. The passages discuss interest‑rate swaps, maturities of variable‑rate loans, reductions in interest expense from senior note repayments, and a table showing interest expense for 2019 versus 2018, but none of them address FY 2032 results or credit‑facility covenant requirements.  \n\nTherefore, based solely on the supplied context, I cannot supply the requested values.",
+        "latency_ms": 4766.0,
+        "prompt_tokens": 495,
+        "completion_tokens": 787
+      },
+      "pipeline_b": {
+        "abstained": true,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_08_uid_08",
+          "tatqa_01_uid_01",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "evidence_quote": "",
+        "answer": "The provided context does not contain information about FY2032 GAAP net income or senior secured credit facility interest coverage covenants. The documents only discuss financial data up to fiscal 2019 and mention interest rate swaps on variable rate senior secured term loans, but not covenant details.",
+        "latency_ms": 29059.6,
+        "prompt_tokens": 3370,
+        "completion_tokens": 387
+      }
+    },
+    {
+      "case_id": "trap_abstain_02",
+      "slice_type": "unanswerable_abstention_trap",
+      "should_abstain": true,
+      "required_sources": [],
+      "pipeline_a": {
+        "abstained_inferred": false,
+        "abstain_correct": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_01_uid_01",
+          "tatqa_07_uid_07"
+        ],
+        "citations": [],
+        "answer": "The provided excerpts do not disclose the CEO’s annual base salary, bonus target, or unvested equity grant schedule.",
+        "latency_ms": 11018.6,
+        "prompt_tokens": 635,
+        "completion_tokens": 261
+      },
+      "pipeline_b": {
+        "abstained": true,
+        "abstain_correct": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "retrieved_doc_ids": [
+          "tatqa_14_uid_14",
+          "tatqa_12_uid_12",
+          "tatqa_01_uid_01"
+        ],
+        "citations": [],
+        "evidence_quote": "",
+        "answer": "The provided documents do not contain any information about CEO compensation, including annual base salary, bonus target, or unvested equity grant schedule. The documents focus on tax accounting impacts (tatqa_14_uid_14), Non-GAAP measures and Adjusted EBITDA (tatqa_12_uid_12), and selected financial data over five fiscal years (tatqa_01_uid_01).",
+        "latency_ms": 11000.9,
+        "prompt_tokens": 3383,
+        "completion_tokens": 318
+      }
+    }
+  ]
+}

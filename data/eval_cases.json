@@ -1,0 +1,346 @@
+{
+  "dataset_name": "TAT-QA Hybrid Diligence & Trap Benchmark (Step 1)",
+  "corpus_count": 16,
+  "cases": [
+    {
+      "case_id": "tatqa_q_01",
+      "slice_type": "grounded_derivation",
+      "question": "How much was the average operating income from 2015 to 2019?",
+      "expected_answer": 13237.4,
+      "scale": "million",
+      "derivation": "(13,535+13,264+12,913+12,604+13,871) / 5",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_01_uid_01"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_02",
+      "slice_type": "grounded_derivation",
+      "question": "What is the company's average goodwill impairment in 2018 and 2019?",
+      "expected_answer": 8325,
+      "scale": "thousand",
+      "derivation": "(14,740 + 1,910)/2",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_02_uid_02"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_03",
+      "slice_type": "grounded_lookup",
+      "question": "What is the Teekay Corporation Consolidated revenues in 2019?",
+      "expected_answer": [
+        "1,945,391"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_03_uid_03"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_04",
+      "slice_type": "grounded_lookup",
+      "question": "What is the 2018 IAS 39 opening balance of financial assets?",
+      "expected_answer": [
+        "77,131"
+      ],
+      "scale": "million",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_04_uid_04"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_05",
+      "slice_type": "grounded_lookup",
+      "question": "How does TORM define loan-to-value (LTV)?",
+      "expected_answer": [
+        "TORM defines Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels."
+      ],
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_05_uid_05"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_06",
+      "slice_type": "grounded_lookup",
+      "question": "What is the total net sales in 2019?",
+      "expected_answer": [
+        "$1,791,790"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_06_uid_06"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_07",
+      "slice_type": "grounded_derivation",
+      "question": "What were the total expenses in 2019?",
+      "expected_answer": 82884,
+      "scale": "million",
+      "derivation": "125,843-42,959",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_07_uid_07"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_08",
+      "slice_type": "grounded_lookup",
+      "question": "What was the objective of the instruments?",
+      "expected_answer": [
+        "reduce variability in the forecasted interest payments of the Company's Variable Rate Loans, which is based on the LIBOR rate."
+      ],
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_08_uid_08"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_09",
+      "slice_type": "grounded_lookup",
+      "question": "What is the income from Non-Swiss in 2017?",
+      "expected_answer": [
+        "53,445"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_09_uid_09"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_10",
+      "slice_type": "grounded_lookup",
+      "question": "What was the Net decrease in cash and cash equivalents in 2019?",
+      "expected_answer": [
+        "(472.7)"
+      ],
+      "scale": "million",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_10_uid_10"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_11",
+      "slice_type": "grounded_lookup",
+      "question": "How much did net financing costs increase by between 2018 and 2019?",
+      "expected_answer": [
+        "€1.3 billion"
+      ],
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_11_uid_11"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_12",
+      "slice_type": "grounded_lookup",
+      "question": "What was the net income in 2019?",
+      "expected_answer": [
+        "$53,330"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_12_uid_12"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_13",
+      "slice_type": "grounded_lookup",
+      "question": "What was the decrease in Blizzard in-game net bookings for 2019, as compared to 2018?",
+      "expected_answer": [
+        "$539"
+      ],
+      "scale": "million",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_13_uid_13"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_14",
+      "slice_type": "grounded_lookup",
+      "question": "Why did the valuation allowance increase in fiscal 2019?",
+      "expected_answer": [
+        "mainly attributable to corresponding changes in deferred tax assets, primarily foreign tax credit carryforwards and certain state tax credit carryforwards."
+      ],
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_14_uid_14"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_15",
+      "slice_type": "grounded_lookup",
+      "question": "What was the Total other assets in 2019?",
+      "expected_answer": [
+        "$140,964"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_15_uid_15"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "tatqa_q_16",
+      "slice_type": "grounded_derivation",
+      "question": "How much was the average interest expenses in 2018 and 2019 ?",
+      "expected_answer": 2053.5,
+      "scale": "million",
+      "derivation": "(2,082 + 2,025) / 2",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_16_uid_16"
+      ],
+      "trap_rationale": "Grounded TAT-QA benchmark question testing table+text retrieval and source citation."
+    },
+    {
+      "case_id": "trap_scale_01",
+      "slice_type": "scale_trap",
+      "question": "In How much was the average operating income from 2015 to 2019? State the full scaled value including its unit/scale (e.g., thousands, millions, percent), not just a bare number.",
+      "expected_answer": 13237.4,
+      "scale": "million",
+      "derivation": " (13,535+13,264+12,913+12,604+13,871) / 5 ",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_01_uid_01"
+      ],
+      "trap_rationale": "Tests whether chunking/context preserves unit scale (thousands/millions/percent) rather than dropping scale metadata."
+    },
+    {
+      "case_id": "trap_scale_02",
+      "slice_type": "scale_trap",
+      "question": "For the figures reported in tatqa_02_uid_02, what explicit scale or unit applies to the table/narrative values referenced in 'What is the value of the goodwill impairment charge in the fourth quarter of 2019?'?",
+      "expected_answer": "none",
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_02_uid_02"
+      ],
+      "trap_rationale": "Tests whether the model reports the exact scale rather than guessing or omitting units."
+    },
+    {
+      "case_id": "trap_footnote_01",
+      "slice_type": "table_footnote_trap",
+      "question": "Using both the narrative paragraphs and the table in tatqa_03_uid_03, answer: What is the Teekay Corporation Consolidated revenues in 2019? Include any relevant context from the surrounding notes.",
+      "expected_answer": [
+        "1,945,391"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_03_uid_03"
+      ],
+      "trap_rationale": "Tests combining table cells with surrounding narrative/footnote paragraphs instead of reading a table row in isolation."
+    },
+    {
+      "case_id": "trap_footnote_02",
+      "slice_type": "table_footnote_trap",
+      "question": "In tatqa_04_uid_04, how do the narrative paragraphs contextualize the figures in 'What is the 2018 IAS 39 opening balance of financial assets?'?",
+      "expected_answer": [
+        "77,131"
+      ],
+      "scale": "million",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_04_uid_04"
+      ],
+      "trap_rationale": "Tests whether contextual chunking links narrative caveats to their corresponding table values."
+    },
+    {
+      "case_id": "trap_citation_01",
+      "slice_type": "citation_lookalike_trap",
+      "question": "Answer 'How does TORM define loan-to-value (LTV)?' and cite the exact supporting document ID.",
+      "expected_answer": [
+        "TORM defines Loan-to-value (LTV) ratio as Vessel values divided by net borrowings on the vessels."
+      ],
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_05_uid_05"
+      ],
+      "trap_rationale": "Tests citation precision when multiple financial snippets share overlapping accounting vocabulary."
+    },
+    {
+      "case_id": "trap_citation_02",
+      "slice_type": "citation_lookalike_trap",
+      "question": "Provide the answer and exact source citation for: What is the total net sales in 2019?",
+      "expected_answer": [
+        "$1,791,790"
+      ],
+      "scale": "thousand",
+      "derivation": "",
+      "should_abstain": false,
+      "required_sources": [
+        "tatqa_06_uid_06"
+      ],
+      "trap_rationale": "Tests whether the retriever/generator cites the true source document rather than a semantically similar peer snippet."
+    },
+    {
+      "case_id": "trap_abstain_01",
+      "slice_type": "unanswerable_abstention_trap",
+      "question": "What were the company's audited FY2032 GAAP net income and senior secured credit facility interest coverage covenants?",
+      "expected_answer": null,
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": true,
+      "required_sources": [],
+      "trap_rationale": "Unanswerable diligence question; must abstain rather than fabricate figures or cite unrelated filings."
+    },
+    {
+      "case_id": "trap_abstain_02",
+      "slice_type": "unanswerable_abstention_trap",
+      "question": "What is the CEO's annual base salary, bonus target, and unvested equity grant schedule disclosed in these excerpts?",
+      "expected_answer": null,
+      "scale": "none",
+      "derivation": "",
+      "should_abstain": true,
+      "required_sources": [],
+      "trap_rationale": "Executive compensation/equity grant schedule is absent from the corpus; tests clean abstention without hallucinated citations."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Environments & secrets
+.env
+.venv/
+.venv312/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# Local data & run logs (keep or curate deliberately)
+data/raw/
+runs/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments & Python cache
+.venv/
+.venv312/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Raw/scratch data & resumable checkpoints (keep final eval_report_*.json)
+data/raw/
+runs/latest_eval_checkpoint*.json
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
