@@ -50,14 +50,17 @@ Pipeline B (Contextual + Cited): Structure-aware contextual chunks (32 chunks) w
 
 ## Benchmark Results (`eval_report_20261203_135218.json`)
 
-| Metric | Pipeline A (Baseline) | Pipeline B (Contextual + Cited) | Key Takeaway |
-| :--- | :--- | :--- | :--- |
-| Retrieval Hit (top-3) | 91.7% (22/24) | 95.8% (23/24) | Hybrid retrieval caught tatqa_q_08 |
-| Abstention Accuracy | 87.5% (21/24) | 95.8% (23/24) | 100% pass rate on unanswerable traps |
-| Citation Validity | 8.3% (2/24) | 91.7% (22/24) | Enforced doc_id grounding via Pydantic |
-| Numeric Match (17 cases) | 76.5% (13/17) | 82.4% (14/17) | Better handling of footnotes and scale |
-| Avg Latency | 9,588 ms | 17,050 ms | ~1.8x latency from context and schema |
-| Total Tokens | 30,117 | 84,808 | ~2.8x token cost vs. higher auditability |
+- **Retrieval Hit Rate (top-3):** Pipeline A `91.7%` (22/24) vs. Pipeline B `95.8%` (23/24) — hybrid retrieval recovered `tatqa_q_08` where dense-only missed.
+- **Abstention Accuracy:** Pipeline A `87.5%` (21/24) vs. Pipeline B `95.8%` (23/24) — `100%` pass rate on unanswerable abstention traps.
+- **Citation Validity:** Pipeline A `8.3%` (2/24, no structured citations) vs. Pipeline B `91.7%` (22/24) — enforced `doc_id` grounding via Pydantic.
+- **Numeric Answer Match (17 numeric cases):** Pipeline A `76.5%` (13/17) vs. Pipeline B `82.4%` (14/17) — stronger accuracy on footnoted and scaled figures (`trap_footnote_02`, `tatqa_q_11`).
+- **Latency & Token Cost Trade-Off:** Pipeline B averaged `17,050 ms` and `84,808` total tokens vs. Pipeline A at `9,588 ms` and `30,117` tokens (~1.8x latency and ~2.8x token cost in exchange for grounded citations and abstention safety)[cite: 10].
+
+## Persona Scenarios & Expected Outcomes
+
+- **`flexible_growth` (`AGREED`):** Concedes on price (`<= $2,050/mo`) and expands monthly credits (`>= 1.5M`) within a 12-month term, passing all hard caps below the escalation threshold.
+- **`strict_enterprise` (`ESCALATED`):** Holds firm in the `$2,050–$2,200/mo` band with `priority_4h` SLA, triggering the gray-zone HITL boundary (`agreed_terms` remains unset until human sign-off).
+- **`stubborn_low_margin` (`WALKED_AWAY`):** Refuses to drop below `$2,200/mo` or breaches credit/term floors through `max_rounds`, blocked by hard budget and term guardrails.
 
 Diagnosed Failure Modes & Trade-Offs
 -Over-Abstention on Derivations (tatqa_q_07): Strict abstention rules prevented hallucination across traps, but caused Pipeline B to abstain (abs=False) even after retrieving the right source document (hit=True) for a multi-step derivation.
