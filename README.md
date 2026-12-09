@@ -48,6 +48,16 @@ Pipeline B (Contextual + Cited): Structure-aware contextual chunks (32 chunks) w
 
 -Bounded Diligence Agent & Streamlit UI (ui_app.py): Includes a 4-step tool-using diligence loop (search_corpus, read_document, calculate, final_answer), a Small Doc sandbox (~12k-character scope limit), and a 4-tab Streamlit interface where Tabs 1–3 (Head-to-Head Scorecard, Case & Failure Inspector, Corpus Explorer) load pre-computed reports immediately without API calls.
 
+Benchmark Results (eval_report_20261203_135218.json)
+| Metric | Pipeline A (Baseline) | Pipeline B (Contextual + Cited) | Key Takeaway |
+| :--- | :--- | :--- | :--- |
+| **Retrieval Hit (top-3)** | `91.7%` (22/24) | `95.8%` (23/24) | Hybrid retrieval caught `tatqa_q_08` |
+| **Abstention Accuracy** | `87.5%` (21/24) | `95.8%` (23/24) | `100%` pass rate on unanswerable traps |
+| **Citation Validity** | `8.3%` (2/24) | `91.7%` (22/24) | Enforced `doc_id` grounding via Pydantic |
+| **Numeric Match (17 cases)** | `76.5%` (13/17) | `82.4%` (14/17) | Better handling of footnotes & scale |
+| **Avg Latency** | `9,588 ms` | `17,050 ms` | ~1.8x latency from context + schema |
+| **Total Tokens** | `30,117` | `84,808` | ~2.8x token cost vs. higher auditability |
+
 Diagnosed Failure Modes & Trade-Offs
 -Over-Abstention on Derivations (tatqa_q_07): Strict abstention rules prevented hallucination across traps, but caused Pipeline B to abstain (abs=False) even after retrieving the right source document (hit=True) for a multi-step derivation.
 
