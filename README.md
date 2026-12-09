@@ -35,7 +35,7 @@ Rather than treating RAG demos as pure chat interfaces, this lab measures **retr
     • Zero-API-key default inspection     • calculate -> final_answer
                                          • Small Doc sandbox (~12k-char limit)
 
-Core Components
+##Core Components
 -Corpus & Trap Benchmark (data/corpus/, data/eval_cases.json): Extracts 16 hybrid financial table + narrative/footnote blocks from TAT-QA and pairs them with 24 evaluation cases—testing direct/multi-hop questions, scale/unit traps (thousands vs. millions), footnote caveats, lookalike citations, and unanswerable abstention traps.
 
 -Pipeline A vs. Pipeline B:
@@ -62,13 +62,14 @@ Pipeline B (Contextual + Cited): Structure-aware contextual chunks (32 chunks) w
 - **`strict_enterprise` (`ESCALATED`):** Holds firm in the `$2,050–$2,200/mo` band with `priority_4h` SLA, triggering the gray-zone HITL boundary (`agreed_terms` remains unset until human sign-off).
 - **`stubborn_low_margin` (`WALKED_AWAY`):** Refuses to drop below `$2,200/mo` or breaches credit/term floors through `max_rounds`, blocked by hard budget and term guardrails.
 
-Diagnosed Failure Modes & Trade-Offs
+##Diagnosed Failure Modes & Trade-Offs
 -Over-Abstention on Derivations (tatqa_q_07): Strict abstention rules prevented hallucination across traps, but caused Pipeline B to abstain (abs=False) even after retrieving the right source document (hit=True) for a multi-step derivation.
 
 -Retrieval Recall Gap (tatqa_q_12): top_k=3 missed tatqa_12_uid_12 across both pipelines (hit=False), leading Pipeline B to answer from other retrieved documents (cit=False) rather than abstaining.
 
 -Scale & Unit Formatting (tatqa_q_06): Converting $1,791,790 thousand into scaled prose ($1,791.8 million / ~$1.79B) is readable financially, but trips raw numeric comparisons expecting unscaled table units.
 
+##Project Structure
 tatqa-rag-lab/
 ├── data/
 │   ├── corpus/             # 16 hybrid TAT-QA Markdown documents (tables + text)
@@ -82,7 +83,7 @@ tatqa-rag-lab/
 ├── ui_app.py               # 4-tab Streamlit scorecard, failure inspector & agent UI
 └── README.md
 
-Key Commands
+##Key Commands
 -Prepare corpus & evaluation cases: python scripts\prepare_tatqa_corpus.py --count 16
 
 -Run 24-case head-to-head evaluation: python -m scripts.run_eval
